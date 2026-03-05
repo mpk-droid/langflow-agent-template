@@ -4,6 +4,7 @@ services:
   # ── Langflow (UI + Server) ─────────────────────────────────────────
   langflow:
     image: docker.io/langflowai/langflow:1.7.1
+    platform: linux/arm64
     ports:
       - "7860:7860"
     environment:
@@ -17,8 +18,10 @@ services:
       LANGFUSE_HOST: "http://langfuse:3000"
       LANGFUSE_PUBLIC_KEY: "pk-lf-local-dev"
       LANGFUSE_SECRET_KEY: "sk-lf-local-dev"
+      LANGFLOW_COMPONENTS_PATH: "/app/custom_components"
     volumes:
       - langflow_data:/var/lib/langflow
+      - ../custom_components:/app/custom_components:ro
     depends_on:
       postgres:
         condition: service_healthy
